@@ -1,0 +1,1876 @@
+/*
+ * Smart Attendance System - Custom Admin Theme
+ * Matching the Flutter frontend's soft nude/neutral color palette
+ * 
+ * Color Palette:
+ * - Background: #F5E6D3
+ * - Primary Brown: #A67B5B
+ * - Dark Brown: #5D4037
+ * - Muted Brown: #8D7B6C
+ * - Icon Color: #B8A99A
+ * - Input Field: #FFFFFF
+ * - Error: #D32F2F
+ */
+
+:root {
+    /* Primary Colors */
+    --primary: #A67B5B;
+    --primary-hover: #8B6549;
+    --primary-light: rgba(166, 123, 91, 0.15);
+
+    /* Background Colors */
+    --background: #F5E6D3;
+    --background-light: #FDF8F3;
+    --surface: #FFFFFF;
+
+    /* Text Colors */
+    --text-primary: #5D4037;
+    --text-secondary: #8D7B6C;
+    --text-muted: #B8A99A;
+
+    /* Status Colors */
+    --success: #4CAF50;
+    --warning: #FF9800;
+    --error: #D32F2F;
+    --info: #2196F3;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+}
+
+/* =====================================================
+   FONTS
+   ===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body,
+#container,
+#content,
+#header,
+.module h2,
+.module caption,
+th,
+td,
+input,
+textarea,
+select,
+button {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* =====================================================
+   GLOBAL STYLES
+   ===================================================== */
+body {
+    background-color: var(--background) !important;
+    color: var(--text-primary) !important;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+#header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%) !important;
+    padding: 16px 24px !important;
+    box-shadow: var(--shadow-md) !important;
+    border: none !important;
+}
+
+#header h1,
+#header h1 a,
+#branding h1,
+#branding h1 a {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 22px !important;
+    letter-spacing: 0.3px !important;
+    text-decoration: none !important;
+}
+
+#branding h1 a:hover {
+    opacity: 0.9;
+}
+
+#user-tools {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+#user-tools a {
+    color: #FFFFFF !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    text-decoration: none !important;
+    transition: var(--transition-fast);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+}
+
+#user-tools a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-bottom-color: transparent;
+}
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+#nav-global {
+    display: none !important;
+}
+
+/* Breadcrumbs */
+div.breadcrumbs {
+    background: var(--background-light) !important;
+    color: var(--text-secondary) !important;
+    padding: 12px 24px !important;
+    font-size: 13px !important;
+    border-bottom: 1px solid rgba(166, 123, 91, 0.15) !important;
+}
+
+div.breadcrumbs a {
+    color: var(--primary) !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    transition: var(--transition-fast);
+}
+
+div.breadcrumbs a:hover {
+    color: var(--primary-hover) !important;
+    text-decoration: underline !important;
+}
+
+/* =====================================================
+   MAIN CONTENT
+   ===================================================== */
+#content {
+    padding: 24px !important;
+    max-width: 100% !important;
+    /* Expanded for full width */
+    margin: 0 auto;
+}
+
+#content h1 {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    font-size: 32px !important;
+    /* Slightly larger */
+    margin-bottom: 32px !important;
+    letter-spacing: -0.5px;
+    border-left: 6px solid var(--primary);
+    /* Modern accent */
+    padding-left: 20px;
+}
+
+#content h2 {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    font-size: 20px !important;
+    margin-bottom: 16px !important;
+}
+
+/* =====================================================
+   MODULES (App Sections)
+   ===================================================== */
+.module {
+    background: var(--surface) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-md) !important;
+    border: none !important;
+    margin-bottom: 24px !important;
+    overflow: hidden;
+}
+
+.module h2,
+.module caption,
+.module h2 a,
+.module caption a,
+.module h2 *,
+.module caption *,
+#content-main .module h2,
+#content-main .module caption,
+#content-main .module h2 a,
+#content-main .module caption a {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    padding: 16px 20px !important;
+    border: none !important;
+    letter-spacing: 0.3px;
+    text-decoration: none !important;
+}
+
+/* Ensure links inside captions are white */
+.module caption a,
+.module caption a:link,
+.module caption a:visited,
+.module caption a:hover,
+.module caption a:active,
+.module h2 a,
+.module h2 a:link,
+.module h2 a:visited,
+.module h2 a:hover,
+.module h2 a:active,
+caption a,
+caption a:link,
+caption a:visited,
+table caption a {
+    color: #FFFFFF !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+.module table {
+    border: none !important;
+    width: 100% !important;
+}
+
+/* =====================================================
+   DASHBOARD
+   ===================================================== */
+.dashboard #content-main {
+    padding: 0 !important;
+    width: 100% !important;
+    float: none !important;
+}
+
+.dashboard #content-related {
+    display: none !important;
+}
+
+/* App module captions - AUTHENTICATION AND AUTHORIZATION, CORE, etc */
+.app-core.module caption,
+.app-core.module caption a,
+.app-auth.module caption,
+.app-auth.module caption a,
+[class^="app-"] .module caption,
+[class^="app-"] .module caption a,
+.dashboard .module caption,
+.dashboard .module caption a,
+#content-main .module caption,
+#content-main .module caption a,
+table caption,
+table caption,
+table caption a {
+    color: #FFFFFF !important;
+}
+
+/* =====================================================
+   SAVE BUTTON VISIBILITY FIX
+   Ensuring Save buttons are ALWAYS visible with clear text
+   ===================================================== */
+.submit-row input[type="submit"],
+.submit-row input[name="_save"],
+.submit-row input[name="_continue"],
+.submit-row input[name="_addanother"],
+#content-main .submit-row input,
+div.submit-row input {
+    background: #A67B5B !important;
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: inline-block !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    padding: 12px 24px !important;
+    border-radius: 12px !important;
+    border: none !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+.submit-row input[type="submit"]:hover {
+    background: #5D4037 !important;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Ensure the submit row itself is visible */
+.submit-row {
+    background: #FDF8F3 !important;
+    padding: 20px !important;
+    border-top: 1px solid #A67B5B !important;
+    display: flex !important;
+    gap: 10px !important;
+    justify-content: flex-end !important;
+}
+
+/* App modules on dashboard */
+#content-main .module {
+    margin-bottom: 20px !important;
+}
+
+#content-main .module table th {
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    font-size: 11px !important;
+    letter-spacing: 0.5px;
+    padding: 12px 20px !important;
+    border-bottom: 2px solid var(--background) !important;
+}
+
+#content-main .module table td {
+    padding: 14px 20px !important;
+    border-bottom: 1px solid var(--background) !important;
+    color: var(--text-primary) !important;
+}
+
+#content-main .module table tr:last-child td {
+    border-bottom: none !important;
+}
+
+#content-main .module table tr {
+    transition: var(--transition-fast);
+    background: #FFFFFF;
+}
+
+#content-main .module table tr:hover td {
+    background: var(--background-light) !important;
+    color: var(--primary) !important;
+}
+
+#content-main .module table a {
+    color: var(--primary) !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    transition: var(--transition-fast);
+}
+
+#content-main .module table a:hover {
+    color: var(--primary-hover) !important;
+    text-decoration: underline !important;
+}
+
+/* Add/Change links */
+.addlink,
+.changelink,
+.viewlink,
+#content-main .module table .addlink,
+#content-main .module table .changelink,
+#content-main .module table .viewlink,
+table .addlink,
+table .changelink,
+table .viewlink,
+td .addlink,
+td .changelink,
+td .viewlink,
+a.addlink,
+a.changelink,
+a.viewlink {
+    padding: 4px 10px !important;
+    border-radius: var(--radius-sm) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    transition: var(--transition-fast) !important;
+    text-decoration: none !important;
+}
+
+.addlink,
+#content-main .module table .addlink,
+table .addlink,
+td .addlink,
+a.addlink {
+    background: var(--success) !important;
+    color: #FFFFFF !important;
+}
+
+.addlink:hover,
+#content-main .module table .addlink:hover,
+table .addlink:hover,
+td .addlink:hover,
+a.addlink:hover {
+    background: #43A047 !important;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+}
+
+.changelink,
+#content-main .module table .changelink,
+table .changelink,
+td .changelink,
+a.changelink {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+.changelink:hover,
+#content-main .module table .changelink:hover,
+table .changelink:hover,
+td .changelink:hover,
+a.changelink:hover {
+    background: var(--primary-hover) !important;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+}
+
+.viewlink,
+#content-main .module table .viewlink,
+table .viewlink,
+td .viewlink,
+a.viewlink {
+    background: var(--info) !important;
+    color: #FFFFFF !important;
+}
+
+.viewlink:hover,
+#content-main .module table .viewlink:hover,
+table .viewlink:hover,
+td .viewlink:hover,
+a.viewlink:hover {
+    background: #1976D2 !important;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+}
+
+/* Recent actions */
+#recent-actions-module h2 {
+    padding-left: 20px !important;
+}
+
+#recent-actions-module ul {
+    padding: 8px 0 !important;
+}
+
+#recent-actions-module li {
+    padding: 10px 20px !important;
+    border-bottom: 1px solid var(--background) !important;
+}
+
+#recent-actions-module li:last-child {
+    border-bottom: none !important;
+}
+
+#recent-actions-module li a {
+    color: var(--primary) !important;
+    font-weight: 500 !important;
+}
+
+/* =====================================================
+   FORMS
+   ===================================================== */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+input[type="search"],
+input[type="tel"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+textarea,
+select {
+    background: var(--surface) !important;
+    border: 2px solid var(--background) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    color: var(--text-primary) !important;
+    transition: var(--transition-fast) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus,
+input[type="search"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+input[type="datetime-local"]:focus,
+input[type="time"]:focus,
+textarea:focus,
+select:focus {
+    outline: none !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px var(--primary-light) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted) !important;
+}
+
+/* Form rows */
+.form-row {
+    padding: 16px 20px !important;
+    border-bottom: 1px solid var(--background) !important;
+}
+
+.form-row:last-child {
+    border-bottom: none !important;
+}
+
+.form-row label {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+}
+
+.form-row .help {
+    color: var(--text-muted) !important;
+    font-size: 12px !important;
+}
+
+/* Required fields */
+.required label:after {
+    color: var(--error) !important;
+}
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+input[type="submit"],
+button,
+.submit-row input,
+.button,
+a.button {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: var(--radius-md) !important;
+    padding: 12px 24px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
+    cursor: pointer !important;
+    transition: var(--transition-fast) !important;
+    box-shadow: var(--shadow-sm);
+    text-transform: uppercase;
+}
+
+input[type="submit"]:hover,
+button:hover,
+.submit-row input:hover,
+.button:hover,
+a.button:hover {
+    background: linear-gradient(135deg, var(--primary-hover) 0%, #7A5A3D 100%) !important;
+    box-shadow: var(--shadow-md) !important;
+    transform: translateY(-1px);
+}
+
+input[type="submit"]:active,
+button:active,
+.submit-row input:active {
+    transform: translateY(0);
+}
+
+/* Default button (secondary) */
+.default,
+input.default {
+    background: var(--surface) !important;
+    color: var(--primary) !important;
+    border: 2px solid var(--primary) !important;
+}
+
+.default:hover,
+input.default:hover {
+    background: var(--primary-light) !important;
+    color: var(--primary-hover) !important;
+}
+
+/* Delete button */
+.deletelink,
+.deletelink-box a {
+    background: var(--error) !important;
+    color: #FFFFFF !important;
+}
+
+.deletelink:hover,
+.deletelink-box a:hover {
+    background: #C62828 !important;
+}
+
+/* Submit row */
+.submit-row {
+    background: var(--background-light) !important;
+    padding: 20px !important;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg) !important;
+    border-top: 1px solid var(--background) !important;
+}
+
+/* =====================================================
+   TABLES (List Views)
+   ===================================================== */
+#result_list {
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+#result_list th {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 500 !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    padding: 16px 20px !important;
+    border: none !important;
+    position: relative;
+    white-space: nowrap;
+}
+
+/* Subtler Sorting Icons */
+#result_list th a::after {
+    content: '↕';
+    margin-left: 10px;
+    font-size: 10px;
+    opacity: 0.3;
+    transition: var(--transition-fast);
+    display: inline-block;
+}
+
+#result_list th.sorted a::after {
+    opacity: 1;
+    color: #FFFFFF;
+}
+
+#result_list th.descending a::after {
+    content: '↓';
+}
+
+#result_list th.ascending a::after {
+    content: '↑';
+}
+
+#result_list th a {
+    color: #FFFFFF !important;
+}
+
+#result_list th a:hover {
+    text-decoration: underline !important;
+}
+
+#result_list th.sorted {
+    background: var(--primary-hover) !important;
+}
+
+#result_list tbody tr {
+    background: var(--surface) !important;
+    transition: var(--transition-fast);
+}
+
+#result_list tbody tr:nth-child(even) {
+    background: var(--background-light) !important;
+}
+
+#result_list tbody tr:hover {
+    background: var(--primary-light) !important;
+}
+
+#result_list td {
+    padding: 14px 20px !important;
+    border-bottom: 1px solid var(--background) !important;
+    color: var(--text-primary) !important;
+    font-size: 13px !important;
+}
+
+#result_list td a {
+    color: var(--primary) !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+#result_list td a:hover {
+    color: var(--primary-hover) !important;
+    text-decoration: underline !important;
+}
+
+/* Checkbox styling and alignment */
+input[type="checkbox"] {
+    width: 18px !important;
+    height: 18px !important;
+    accent-color: var(--primary) !important;
+    cursor: pointer;
+    vertical-align: middle;
+    margin: 0 !important;
+}
+
+.action-checkbox {
+    width: 40px !important;
+    text-align: center !important;
+    padding: 0 !important;
+}
+
+/* =====================================================
+   PAGINATION
+   ===================================================== */
+.paginator {
+    background: var(--surface) !important;
+    padding: 16px 20px !important;
+    border-radius: var(--radius-md) !important;
+    margin-top: 20px !important;
+    box-shadow: var(--shadow-sm);
+    font-size: 13px !important;
+    color: var(--text-secondary) !important;
+}
+
+.paginator a {
+    color: var(--primary) !important;
+    background: var(--primary-light) !important;
+    padding: 8px 14px !important;
+    border-radius: var(--radius-sm) !important;
+    margin: 0 4px !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    transition: var(--transition-fast);
+}
+
+.paginator a:hover {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+/* =====================================================
+   FILTERS (Sidebar) - Hidden for full-width redesign
+   ===================================================== */
+#changelist-filter {
+    display: none !important;
+    /* Removed filter sidebar as requested */
+}
+
+/* Redundant filter sub-styles also hidden */
+#changelist-filter h2,
+#changelist-filter h3,
+#changelist-filter ul,
+#changelist-filter li,
+#changelist-filter a {
+    display: none !important;
+}
+
+#changelist-filter h2 {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%) !important;
+    color: #FFFFFF !important;
+    padding: 16px 20px !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+#changelist-filter h3 {
+    color: var(--text-primary) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    padding: 16px 20px 8px !important;
+    margin: 0 !important;
+    border-top: 1px solid var(--background) !important;
+}
+
+#changelist-filter h3:first-of-type {
+    border-top: none !important;
+}
+
+#changelist-filter ul {
+    padding: 0 20px 12px !important;
+    margin: 0 !important;
+}
+
+#changelist-filter li {
+    padding: 6px 0 !important;
+}
+
+#changelist-filter a {
+    color: var(--text-secondary) !important;
+    text-decoration: none !important;
+    font-size: 13px !important;
+    transition: var(--transition-fast);
+}
+
+#changelist-filter a:hover {
+    color: var(--primary) !important;
+}
+
+#changelist-filter li.selected a {
+    color: var(--primary) !important;
+    font-weight: 600 !important;
+}
+
+/* =====================================================
+   MESSAGES
+   ===================================================== */
+.messagelist {
+    padding: 0 !important;
+    margin-bottom: 24px !important;
+}
+
+.messagelist li {
+    padding: 16px 20px !important;
+    border-radius: var(--radius-md) !important;
+    margin-bottom: 12px !important;
+    font-weight: 500 !important;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.messagelist li.success {
+    background: rgba(76, 175, 80, 0.1) !important;
+    color: var(--success) !important;
+    border-left: 4px solid var(--success) !important;
+}
+
+.messagelist li.warning {
+    background: rgba(255, 152, 0, 0.1) !important;
+    color: var(--warning) !important;
+    border-left: 4px solid var(--warning) !important;
+}
+
+.messagelist li.error {
+    background: rgba(211, 47, 47, 0.1) !important;
+    color: var(--error) !important;
+    border-left: 4px solid var(--error) !important;
+}
+
+.messagelist li.info {
+    background: rgba(33, 150, 243, 0.1) !important;
+    color: var(--info) !important;
+    border-left: 4px solid var(--info) !important;
+}
+
+/* =====================================================
+   ERRORS (Form Validation)
+   ===================================================== */
+.errorlist {
+    color: var(--error) !important;
+    background: rgba(211, 47, 47, 0.1) !important;
+    padding: 12px 16px !important;
+    border-radius: var(--radius-sm) !important;
+    margin-bottom: 12px !important;
+    border-left: 4px solid var(--error) !important;
+}
+
+.errors input,
+.errors select,
+.errors textarea {
+    border-color: var(--error) !important;
+}
+
+/* =====================================================
+   CALENDAR & DATE WIDGETS
+   ===================================================== */
+.calendar,
+.calendarbox {
+    background: var(--surface) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-lg) !important;
+    border: none !important;
+}
+
+.calendar th {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+.calendar td a {
+    color: var(--text-primary) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+.calendar td a:hover {
+    background: var(--primary-light) !important;
+}
+
+.calendar td.today a {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+/* =====================================================
+   INLINE FORMSETS
+   ===================================================== */
+.inline-group {
+    background: var(--surface) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-md) !important;
+    margin-bottom: 24px !important;
+    overflow: hidden;
+}
+
+.inline-group h2 {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%) !important;
+    color: #FFFFFF !important;
+    padding: 16px 20px !important;
+}
+
+.inline-related {
+    border: none !important;
+    border-bottom: 1px solid var(--background) !important;
+}
+
+.inline-related:last-child {
+    border-bottom: none !important;
+}
+
+.inline-related h3 {
+    background: var(--background-light) !important;
+    color: var(--text-primary) !important;
+    padding: 12px 20px !important;
+}
+
+/* =====================================================
+   OBJECT TOOLS
+   ===================================================== */
+.object-tools {
+    margin-bottom: 16px !important;
+}
+
+.object-tools li {
+    margin-left: 8px !important;
+}
+
+.object-tools a {
+    background: var(--surface) !important;
+    color: var(--primary) !important;
+    border: 2px solid var(--primary) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 8px 16px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    transition: var(--transition-fast);
+}
+
+.object-tools a:hover {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+.object-tools a.addlink {
+    background: var(--success) !important;
+    border-color: var(--success) !important;
+    color: #FFFFFF !important;
+}
+
+.object-tools a.addlink:hover {
+    background: #43A047 !important;
+    border-color: #43A047 !important;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+#footer {
+    background: var(--surface) !important;
+    color: var(--text-muted) !important;
+    padding: 16px 24px !important;
+    text-align: center !important;
+    font-size: 12px !important;
+    border-top: 1px solid var(--background) !important;
+    margin-top: 40px !important;
+}
+
+/* =====================================================
+   RELATED WIDGET WRAPPER
+   ===================================================== */
+.related-widget-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.related-widget-wrapper .related-lookup,
+.related-widget-wrapper .add-related,
+.related-widget-wrapper .change-related,
+.related-widget-wrapper .delete-related {
+    background: var(--primary-light) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 8px !important;
+    transition: var(--transition-fast);
+}
+
+.related-widget-wrapper .related-lookup:hover,
+.related-widget-wrapper .add-related:hover,
+.related-widget-wrapper .change-related:hover,
+.related-widget-wrapper .delete-related:hover {
+    background: var(--primary) !important;
+}
+
+/* =====================================================
+   SELECTOR (Filter Horizontal/Vertical)
+   ===================================================== */
+.selector {
+    width: 100% !important;
+}
+
+.selector .selector-available,
+.selector .selector-chosen {
+    background: var(--surface) !important;
+    border: 2px solid var(--background) !important;
+    border-radius: var(--radius-md) !important;
+}
+
+.selector .selector-available h2,
+.selector .selector-chosen h2 {
+    background: var(--background-light) !important;
+    color: var(--text-primary) !important;
+    padding: 12px 16px !important;
+    font-size: 13px !important;
+}
+
+.selector select {
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+.selector-chooseall,
+.selector-clearall {
+    color: var(--primary) !important;
+}
+
+/* =====================================================
+   HISTORY
+   ===================================================== */
+#change-history {
+    background: var(--surface) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-md) !important;
+    overflow: hidden;
+}
+
+#change-history th {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+#change-history td {
+    padding: 12px 16px !important;
+    border-bottom: 1px solid var(--background) !important;
+}
+
+/* =====================================================
+   ADMIN TOOLBAR REFINEMENT (Search & Actions)
+   ===================================================== */
+.admin-toolbar-search {
+    background: var(--surface) !important;
+    padding: 20px 24px !important;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
+    border: 1px solid var(--background) !important;
+    border-bottom: none !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.admin-toolbar-actions {
+    background: var(--surface) !important;
+    padding: 16px 24px !important;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg) !important;
+    border: 1px solid var(--background) !important;
+    margin-bottom: 30px !important;
+    box-shadow: var(--shadow-md) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#toolbar {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+}
+
+#toolbar form {
+    display: flex !important;
+    flex-direction: row !important;
+    /* Ensure same line */
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+#searchbar {
+    height: 44px !important;
+    background: var(--background-light) !important;
+    border: 2px solid var(--background) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 0 16px !important;
+    font-size: 14px !important;
+    flex: 1 !important;
+    min-width: 300px !important;
+    transition: var(--transition-fast) !important;
+}
+
+#toolbar input[type="submit"] {
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 24px !important;
+}
+
+.actions {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.actions select {
+    height: 44px !important;
+    border: 2px solid var(--background) !important;
+    background: var(--background-light) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+}
+
+.actions .button {
+    height: 44px !important;
+    padding: 0 24px !important;
+}
+
+/* =====================================================
+   RESPONSIVE ADJUSTMENTS
+   ===================================================== */
+@media (max-width: 1024px) {
+    #content {
+        padding: 16px !important;
+    }
+
+    #header {
+        padding: 12px 16px !important;
+
+        @media (max-width: 1024px) {
+            #content {
+                padding: 16px !important;
+            }
+
+            .admin-toolbar-search,
+            .admin-toolbar-actions {
+                border-radius: var(--radius-lg) !important;
+                margin-bottom: 0 !important;
+                padding: 16px 20px !important;
+            }
+
+            .admin-toolbar-search {
+                border-bottom: none !important;
+            }
+
+            .admin-toolbar-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                margin-bottom: 20px !important;
+                border-top: none !important;
+            }
+
+            #toolbar form {
+                flex-wrap: wrap;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .actions select {
+                width: 100% !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #result_list {
+                display: block;
+                overflow-x: auto;
+            }
+
+            #searchbar {
+                min-width: 0 !important;
+                width: 100% !important;
+            }
+        }
+
+        /* =====================================================
+   LOGIN PAGE SPECIFIC
+   ===================================================== */
+        body.login {
+            background: linear-gradient(135deg, var(--background) 0%, var(--primary-light) 100%) !important;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.login #container {
+            max-width: 420px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        body.login #header {
+            background: transparent !important;
+            box-shadow: none !important;
+            text-align: center;
+            padding: 0 0 30px 0 !important;
+        }
+
+        body.login #header h1 a {
+            color: var(--text-primary) !important;
+            font-size: 28px !important;
+        }
+
+        body.login #content {
+            background: var(--surface) !important;
+            border-radius: var(--radius-lg) !important;
+            box-shadow: var(--shadow-lg) !important;
+            padding: 40px !important;
+        }
+
+        body.login #content h1 {
+            text-align: center;
+            margin-bottom: 30px !important;
+            color: var(--text-primary) !important;
+        }
+
+        body.login .form-row {
+            border-bottom: none !important;
+            padding: 8px 0 !important;
+        }
+
+        body.login .submit-row {
+            background: transparent !important;
+            border-top: none !important;
+            padding: 20px 0 0 0 !important;
+            margin-top: 10px !important;
+        }
+
+        body.login .submit-row input {
+            width: 100%;
+        }
+
+        body.login #footer {
+            background: transparent !important;
+            border-top: none !important;
+            margin-top: 30px !important;
+        }
+
+        /* =====================================================
+   ANIMATIONS
+   ===================================================== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .module,
+        #result_list,
+        .messagelist li {
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* =====================================================
+   SCROLLBAR STYLING
+   ===================================================== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--background);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-muted);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* =====================================================
+   SELECTION STYLING
+   ===================================================== */
+        ::selection {
+            background: var(--primary-light);
+            color: var(--text-primary);
+        }
+
+        /* =====================================================
+   PRINT STYLES
+   ===================================================== */
+        @media print {
+
+            #header,
+            #footer,
+            .object-tools,
+            .actions,
+            #toolbar {
+                display: none !important;
+            }
+
+            .module {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+        }
+
+        /* =====================================================
+   BUTTON TEXT VISIBILITY FIXES
+   Ensuring all button labels are clearly visible
+   ===================================================== */
+
+        /* Primary buttons - White text on brown background */
+        input[type="submit"],
+        input[type="button"],
+        button[type="submit"],
+        button[type="button"],
+        button,
+        .submit-row input[type="submit"],
+        .submit-row input[type="button"],
+        .button,
+        a.button,
+        .submit-row .button {
+            color: #FFFFFF !important;
+            text-shadow: none !important;
+        }
+
+        /* Action buttons in forms */
+        .submit-row input,
+        .submit-row a.button,
+        .submit-row input.default {
+            color: #FFFFFF !important;
+        }
+
+        /* Default/secondary buttons - ensure text is visible */
+        input.default,
+        .default,
+        a.default {
+            color: #5D4037 !important;
+            background: #FFFFFF !important;
+            border: 2px solid #A67B5B !important;
+        }
+
+        input.default:hover,
+        .default:hover,
+        a.default:hover {
+            color: #FFFFFF !important;
+            background: #A67B5B !important;
+        }
+
+        /* Delete link buttons */
+        .deletelink,
+        a.deletelink,
+        .delete-confirmation input[type="submit"],
+        input[name="post"][value="Yes, I'm sure"] {
+            color: #FFFFFF !important;
+            background: #D32F2F !important;
+        }
+
+        .deletelink:hover,
+        a.deletelink:hover {
+            color: #FFFFFF !important;
+            background: #C62828 !important;
+        }
+
+        /* Cancel/Close buttons */
+        a.closelink,
+        .cancel-link,
+        input[value="No, take me back"] {
+            color: #5D4037 !important;
+            background: #F5E6D3 !important;
+            border: 2px solid #8D7B6C !important;
+        }
+
+        a.closelink:hover,
+        .cancel-link:hover {
+            color: #FFFFFF !important;
+            background: #8D7B6C !important;
+        }
+
+        /* Add another / Save and add another buttons */
+        input[name="_addanother"],
+        input[name="_continue"],
+        input[name="_save"] {
+            color: #FFFFFF !important;
+        }
+
+        /* View on site link */
+        .viewsitelink {
+            color: #A67B5B !important;
+        }
+
+        .viewsitelink:hover {
+            color: #5D4037 !important;
+        }
+
+        /* Object tools buttons (History, View on site, etc.) */
+        .object-tools li a,
+        .object-tools a {
+            color: #A67B5B !important;
+        }
+
+        .object-tools li a:hover,
+        .object-tools a:hover {
+            color: #FFFFFF !important;
+            background: #A67B5B !important;
+        }
+
+        .object-tools a.historylink,
+        .object-tools a.viewsitelink {
+            color: #A67B5B !important;
+            background: #FFFFFF !important;
+        }
+
+        .object-tools a.historylink:hover,
+        .object-tools a.viewsitelink:hover {
+            color: #FFFFFF !important;
+            background: #A67B5B !important;
+        }
+
+        /* Add link in object-tools */
+        .object-tools a.addlink {
+            color: #FFFFFF !important;
+            background: #4CAF50 !important;
+        }
+
+        .object-tools a.addlink:hover {
+            color: #FFFFFF !important;
+            background: #43A047 !important;
+        }
+
+        /* Inline add row buttons */
+        .add-row a,
+        .inline-group .add-row a {
+            color: #FFFFFF !important;
+            background: #4CAF50 !important;
+            padding: 8px 16px !important;
+            border-radius: 8px !important;
+            display: inline-block !important;
+        }
+
+        .add-row a:hover,
+        .inline-group .add-row a:hover {
+            background: #43A047 !important;
+            text-decoration: none !important;
+        }
+
+        /* Inline delete checkbox label */
+        .inline-deletelink {
+            color: #D32F2F !important;
+        }
+
+        /* Related widget buttons (magnifying glass, +, pencil icons) */
+        .related-widget-wrapper a {
+            color: #5D4037 !important;
+        }
+
+        .related-widget-wrapper a:hover {
+            color: #A67B5B !important;
+        }
+
+        /* Date/Time shortcuts */
+        .datetimeshortcuts a,
+        .timezonewarning a {
+            color: #A67B5B !important;
+        }
+
+        .datetimeshortcuts a:hover,
+        .timezonewarning a:hover {
+            color: #5D4037 !important;
+        }
+
+        /* Calendar navigation buttons */
+        .calendarnav a,
+        .calendarbox .calendarnav a {
+            color: #5D4037 !important;
+        }
+
+        /* Filter buttons in changelist */
+        #changelist-filter a {
+            color: #5D4037 !important;
+        }
+
+        #changelist-filter a:hover {
+            color: #A67B5B !important;
+        }
+
+        #changelist-filter li.selected a {
+            color: #A67B5B !important;
+            font-weight: 600 !important;
+        }
+
+        /* Action dropdown "Go" button */
+        .actions button,
+        .actions input[type="submit"] {
+            color: #FFFFFF !important;
+            background: linear-gradient(135deg, #A67B5B 0%, #8B6549 100%) !important;
+        }
+
+        /* Selector widget buttons */
+        .selector-add,
+        .selector-remove,
+        .selector-chooseall,
+        .selector-clearall,
+        .active.selector-chooseall,
+        .active.selector-clearall {
+            color: #A67B5B !important;
+        }
+
+        .selector-add:hover,
+        .selector-remove:hover {
+            color: #5D4037 !important;
+        }
+
+        /* Login button */
+        body.login input[type="submit"] {
+            color: #FFFFFF !important;
+            font-weight: 700 !important;
+        }
+
+        /* Password change/reset buttons */
+        #password-change input[type="submit"],
+        .password-reset input[type="submit"] {
+            color: #FFFFFF !important;
+        }
+
+        /* Popup close button */
+        .popup .submit-row input {
+            color: #FFFFFF !important;
+        }
+
+        /* Help text links */
+        .help a {
+            color: #A67B5B !important;
+        }
+
+        .help a:hover {
+            color: #5D4037 !important;
+        }
+
+        /* Sorting arrows in table headers - ensure visibility */
+        #result_list th a,
+        #result_list th.sorted a {
+            color: #FFFFFF !important;
+        }
+
+        /* Ensure all caption links are visible */
+        .module caption a,
+        .module h2 a {
+            color: #FFFFFF !important;
+        }
+
+        /* Fix any button inside tables */
+        #result_list td button,
+        #result_list td input[type="button"],
+        #result_list td input[type="submit"] {
+            color: #FFFFFF !important;
+        }
+
+        /* Fix action checkboxes label */
+        .action-checkbox-column {
+            color: #5D4037 !important;
+        }
+
+        /* Collapse toggle buttons */
+        fieldset.collapse .collapse-toggle,
+        .collapsed .collapse-toggle {
+            color: #A67B5B !important;
+            background: transparent !important;
+        }
+
+        fieldset.collapse .collapse-toggle:hover {
+            color: #5D4037 !important;
+        }
+
+        /* Save buttons row - explicit overrides */
+        .submit-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .submit-row p {
+            margin: 0;
+        }
+
+        .submit-row input[type="submit"] {
+            color: #FFFFFF !important;
+            background: linear-gradient(135deg, #A67B5B 0%, #8B6549 100%) !important;
+            border: none !important;
+            padding: 12px 24px !important;
+            font-weight: 600 !important;
+        }
+
+        .submit-row input[type="submit"]:hover {
+            background: linear-gradient(135deg, #8B6549 0%, #7A5A3D 100%) !important;
+        }
+
+        /* Delete confirmation button styling */
+        .submit-row .deletelink-box {
+            margin-left: auto;
+        }
+
+        .submit-row .deletelink-box a,
+        .deletelink-box a.deletelink {
+            color: #FFFFFF !important;
+            background: #D32F2F !important;
+            padding: 12px 24px !important;
+            border-radius: 12px !important;
+            text-decoration: none !important;
+            font-weight: 600 !important;
+            display: inline-block !important;
+        }
+
+        .submit-row .deletelink-box a:hover {
+            background: #C62828 !important;
+        }
+
+        /* =====================================================
+   FINAL OVERRIDES - HIGHEST SPECIFICITY
+   Force white text on all buttons
+   ===================================================== */
+
+        /* Force WHITE text on Add buttons */
+        #content-main .module tbody tr td a.addlink,
+        #content-main .module table tbody td a.addlink,
+        body #container #content #content-main .addlink,
+        html body .addlink,
+        .dashboard .module table td a.addlink,
+        .app-core.module table td a.addlink,
+        #content-main table a.addlink {
+            color: #FFFFFF !important;
+            background-color: #4CAF50 !important;
+        }
+
+        /* Force WHITE text on Change buttons */
+        #content-main .module tbody tr td a.changelink,
+        #content-main .module table tbody td a.changelink,
+        body #container #content #content-main .changelink,
+        html body .changelink,
+        .dashboard .module table td a.changelink,
+        .app-core.module table td a.changelink,
+        #content-main table a.changelink {
+            color: #FFFFFF !important;
+            background-color: #A67B5B !important;
+        }
+
+        /* Force WHITE text on View buttons */
+        #content-main .module tbody tr td a.viewlink,
+        #content-main .module table tbody td a.viewlink,
+        body #container #content #content-main .viewlink,
+        html body .viewlink,
+        .dashboard .module table td a.viewlink,
+        .app-core.module table td a.viewlink,
+        #content-main table a.viewlink {
+            color: #FFFFFF !important;
+            background-color: #2196F3 !important;
+        }
+
+        /* Ultra-specific override for any remaining issues */
+        [class*="addlink"] {
+            color: #FFFFFF !important;
+        }
+
+        [class*="changelink"] {
+            color: #FFFFFF !important;
+        }
+
+        [class*="viewlink"] {
+            color: #FFFFFF !important;
+        }
+
+        /* Module caption/header links - white text */
+        .module caption a,
+        .module h2 a,
+        .module caption a:link,
+        .module caption a:visited,
+        .module h2 a:link,
+        .module h2 a:visited {
+            color: #FFFFFF !important;
+        }
+
+        /* =====================================================
+   ULTRA-SPECIFIC: Module Caption Text Override
+   For AUTHENTICATION AND AUTHORIZATION, CORE headers
+   ===================================================== */
+        html body #container #content #content-main .module caption,
+        html body #container #content #content-main .module caption a,
+        html body #container #content #content-main .module h2,
+        html body #container #content #content-main .module h2 a,
+        html body .dashboard .module caption,
+        html body .dashboard .module caption a,
+        body .module caption,
+        body .module caption a,
+        body table caption,
+        body table caption a,
+        #content-main .app-core.module caption,
+        #content-main .app-core.module caption a,
+        #content-main .app-auth.module caption,
+        #content-main .app-auth.module caption a,
+        .index .module caption,
+        .index .module caption a {
+            color: #FFFFFF !important;
+            text-shadow: none !important;
+        }
+
+        /* Force caption background to not affect text */
+        caption {
+            color: #FFFFFF !important;
+        }
+
+        caption a {
+            color: #FFFFFF !important;
+        }
+
+        /* =====================================================
+   TIMETABLE GRID EDITOR
+   ===================================================== */
+        .grid-container {
+            margin-top: 20px;
+            background: var(--surface) !important;
+            padding: 30px !important;
+            border-radius: var(--radius-lg) !important;
+            box-shadow: var(--shadow-md) !important;
+            overflow-x: auto;
+        }
+
+        .timetable-grid {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 8px;
+            min-width: 1000px;
+        }
+
+        .timetable-grid th {
+            background: var(--primary) !important;
+            color: white !important;
+            padding: 12px !important;
+            border-radius: var(--radius-md) !important;
+            font-weight: 600 !important;
+            text-align: center !important;
+            font-size: 13px !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.5px !important;
+        }
+
+        .timetable-grid td.period-label {
+            background: var(--background-light) !important;
+            color: var(--text-primary) !important;
+            font-weight: 700 !important;
+            width: 100px;
+            text-align: center !important;
+            border-radius: var(--radius-md) !important;
+        }
+
+        .grid-cell {
+            background: #FFFFFF !important;
+            border: 2px solid var(--background) !important;
+            border-radius: var(--radius-md) !important;
+            padding: 10px !important;
+            transition: var(--transition-fast) !important;
+            vertical-align: top !important;
+            min-width: 160px;
+        }
+
+        .grid-cell:hover {
+            border-color: var(--primary-light) !important;
+            box-shadow: var(--shadow-sm) !important;
+        }
+
+        .cell-select {
+            width: 100% !important;
+            margin-bottom: 6px !important;
+            border: 1px solid var(--background) !important;
+            background: var(--background-light) !important;
+            border-radius: var(--radius-sm) !important;
+            font-size: 11px !important;
+            padding: 4px !important;
+            height: auto !important;
+            color: var(--text-primary) !important;
+        }
+
+        .grid-header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        /* =====================================================
+   STUDENT PROFILE ADMIN CLEANUP
+   ===================================================== */
+        /* Hide related widget icons (plus, pencil, etc) in list view for class_group */
+        .field-class_group .related-widget-wrapper-link {
+            display: none !important;
+        }
+
+        /* Style the class_group select to look more like a premium text box */
+        .field-class_group select {
+            width: 100% !important;
+            min-width: 220px !important;
+            border: 1.5px solid var(--background) !important;
+            background: var(--background-light) !important;
+            border-radius: var(--radius-sm) !important;
+            padding: 6px 10px !important;
+            font-size: 13px !important;
+            color: var(--text-primary) !important;
+            cursor: pointer;
+            display: block !important;
+        }
+
+        .field-class_group select:focus {
+            border-color: var(--primary) !important;
+            box-shadow: var(--shadow-sm);
+            outline: none;
+        }
+
+        /* Ensure the wrapper doesn't add extra margin for hidden icons */
+        .field-class_group .related-widget-wrapper {
+            display: block !important;
+        }
+
+        /* =====================================================
+   USER FORM FIXES
+   ===================================================== */
+        /* Fix password field conflicting background */
+        .field-password .help,
+        .field-password p.help,
+        .field-password .password-reset-link {
+            background: transparent !important;
+            padding: 0 !important;
+        }
+
+        .field-password {
+            background: transparent !important;
+        }
+
+        /* Fix role select width and text visibility */
+        .field-role select,
+        #id_role {
+            min-width: 220px !important;
+            width: auto !important;
+            padding-right: 30px !important;
+        }
+
+        /* General select fix for admin forms */
+        #content-main select {
+            min-width: 150px !important;
+        }
+    }

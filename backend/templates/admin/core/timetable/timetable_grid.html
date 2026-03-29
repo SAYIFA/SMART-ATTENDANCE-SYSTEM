@@ -1,0 +1,149 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static core_tags %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin/css/custom_admin.css' %}">
+<style>
+    .grid-container {
+        margin-top: 20px;
+        background: var(--surface);
+        padding: 30px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        overflow-x: auto;
+    }
+    .timetable-grid {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 8px;
+        min-width: 1000px;
+    }
+    .timetable-grid th {
+        background: var(--primary);
+        color: white;
+        padding: 12px;
+        border-radius: var(--radius-md);
+        font-weight: 600;
+        text-align: center;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .timetable-grid td.period-label {
+        background: var(--background-light);
+        color: var(--text-primary);
+        font-weight: 700;
+        width: 100px;
+        text-align: center;
+        border-radius: var(--radius-md);
+    }
+    .grid-cell {
+        background: #FFFFFF;
+        border: 2px solid var(--background);
+        border-radius: var(--radius-md);
+        padding: 10px;
+        transition: var(--transition-fast);
+        vertical-align: top;
+    }
+    .grid-cell:hover {
+        border-color: var(--primary-light);
+        box-shadow: var(--shadow-sm);
+    }
+    .cell-select {
+        width: 100%;
+        margin-bottom: 6px;
+        border: 1px solid var(--background) !important;
+        background: var(--background-light) !important;
+        border-radius: var(--radius-sm) !important;
+        font-size: 11px !important;
+        padding: 4px !important;
+        height: auto !important;
+    }
+    .cell-select:focus {
+        border-color: var(--primary) !important;
+    }
+    .grid-header-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+    }
+    .grid-title h1 {
+        margin: 0 !important;
+        padding-left: 15px;
+        border-left: 5px solid var(--primary);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    <div class="grid-header-info">
+        <div class="grid-title">
+            <h1>{% trans "Timetable Grid Editor" %}: {{ timetable.class_group }}</h1>
+            <p style="color: var(--text-secondary); margin-top: 5px; font-size: 14px;">
+                {{ timetable.academic_year }} | Sem {{ timetable.semester }} | {{ timetable.start_date }} to {{ timetable.end_date }}
+            </p>
+        </div>
+        <div>
+            <a href="../" class="button" style="background: var(--background-light); color: var(--text-primary); border: 2px solid var(--background) !important;">{% trans "Back to List" %}</a>
+        </div>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="grid-container">
+            <table class="timetable-grid">
+                <thead>
+                    <tr>
+                        <th style="background: transparent;"></th> <!-- Corner -->
+                        {% for day in days %}
+                        <th>{{ day.label }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in periods %}
+                    <tr>
+                        <td class="period-label">Period {{ p }}</td>
+                        {% for day in days %}
+                        <td class="grid-cell">
+                            <div style="font-size: 9px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600;">SUBJECT</div>
+                            <select name="slot_{{ day.val }}_{{ p }}_subject" class="cell-select">
+                                <option value="">---------</option>
+                                {% with day_slots=grid_data|get_item:day.val %}
+                                {% with slot=day_slots|get_item:p %}
+                                {% for s in subjects %}
+                                <option value="{{ s.id }}" {% if slot.subject_id == s.id %}selected{% endif %}>{{ s.name }}</option>
+                                {% endfor %}
+                                {% endwith %}
+                                {% endwith %}
+                            </select>
+
+                            <div style="font-size: 9px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600;">TEACHER</div>
+                            <select name="slot_{{ day.val }}_{{ p }}_teacher" class="cell-select">
+                                <option value="">---------</option>
+                                {% with day_slots=grid_data|get_item:day.val %}
+                                {% with slot=day_slots|get_item:p %}
+                                {% for t in teachers %}
+                                <option value="{{ t.id }}" {% if slot.teacher_id == t.id %}selected{% endif %}>{{ t.name|default:t.reg_no }}</option>
+                                {% endfor %}
+                                {% endwith %}
+                                {% endwith %}
+                            </select>
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="submit-row" style="margin-top: 30px; background: var(--surface) !important; border-radius: var(--radius-lg) !important; padding: 24px !important;">
+            <input type="submit" value="{% trans 'Save Timetable Grid' %}" class="default" style="min-width: 250px; font-size: 16px; height: 50px;">
+            <p class="deletelink-box"><a href="../delete/" class="deletelink">{% trans "Delete Timetable" %}</a></p>
+        </div>
+    </form>
+</div>
+{% endblock %}
